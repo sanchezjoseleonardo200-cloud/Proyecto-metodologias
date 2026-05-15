@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Gantt - Gestión de Cafetería</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f7f6;
+            padding: 30px;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* Contenedor responsivo para la tabla */
+        .gantt-wrapper {
+            overflow-x: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .gantt-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .gantt-table th, .gantt-table td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: center;
+        }
+
+        /* Cabecera principal */
+        .gantt-table th {
+            background-color: #34495e;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Subcabecera de semanas */
+        .semana-col {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+            font-weight: bold;
+            width: 80px;
+        }
+
+        /* Alineación a la izquierda para el texto de las tareas */
+        .tarea-nombre {
+            text-align: left;
+            font-weight: 500;
+            min-width: 220px;
+        }
+
+        /* Estilo base para las barras de progreso */
+        .bar {
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Colores de las barras por fases */
+        .bar-requerimientos { background-color: #3498db; }
+        .bar-diseno { background-color: #9b59b6; }
+        .bar-desarrollo { background-color: #e67e22; }
+        .bar-pruebas { background-color: #2ecc71; }
+
+        /* Utilidades para extender las celdas (colspan) */
+        .w-1 { width: 100%; }
+        .w-2 { width: 100%; }
+    </style>
+</head>
+<body>
+
+    <h2>DIAGRAMA DE GANTT: SISTEMA DE CAFETERÍA</h2>
+
+    <div class="gantt-wrapper">
+        <table class="gantt-table">
+            <thead>
+                <!-- Primera fila de cabecera: Datos y Calendario General -->
+                <tr>
+                    <th rowspan="2">ID</th>
+                    <th rowspan="2">Actividad / Fase</th>
+                    <th rowspan="2">Responsable</th>
+                    <th rowspan="2">Inicio</th>
+                    <th rowspan="2">Fin</th>
+                    <th colspan="4">Cronograma (Mayo 2026)</th>
+                </tr>
+                <!-- Segunda fila de cabecera: División del tiempo -->
+                <tr>
+                    <th class="semana-col">Sem 1</th>
+                    <th class="semana-col">Sem 2</th>
+                    <th class="semana-col">Sem 3</th>
+                    <th class="semana-col">Sem 4</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Tarea 1 -->
+                <tr>
+                    <td>1</td>
+                    <td class="tarea-nombre">Levantamiento de Requerimientos</td>
+                    <td>Analista 1</td>
+                    <td>01/05</td>
+                    <td>07/05</td>
+                    <!-- Ocupa la semana 1 -->
+                    <td><div class="bar bar-requerimientos w-1">100%</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Tarea 2 -->
+                <tr>
+                    <td>2</td>
+                    <td class="tarea-nombre">Diseño de Interfaces y Base de Datos</td>
+                    <td>Diseñador</td>
+                    <td>08/05</td>
+                    <td>14/05</td>
+                    <td></td>
+                    <!-- Ocupa la semana 2 -->
+                    <td><div class="bar bar-diseno w-1">80%</div></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Tarea 3 -->
+                <tr>
+                    <td>3</td>
+                    <td class="tarea-nombre">Desarrollo del Backend y Frontend</td>
+                    <td>Programador:Leonardo</td>
+                    <td>15/05</td>
+                    <td>28/05</td>
+                    <td></td>
+                    <td></td>
+                    <!-- Ocupa las semanas 3 y 4 usando colspan="2" -->
+                    <td colspan="2"><div class="bar bar-desarrollo w-2">15%</div></td>
+                </tr>
+                <!-- Tarea 4 -->
+                <tr>
+                    <td>4</td>
+                    <td class="tarea-nombre">Pruebas Unitarias y Despliegue</td>
+                    <td>QA / Tester</td>
+                    <td>29/05</td>
+                    <td>31/05</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <!-- Ocupa la semana 4 -->
+                    <td><div class="bar bar-pruebas w-1">0%</div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
